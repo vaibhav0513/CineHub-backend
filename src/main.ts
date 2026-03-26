@@ -11,6 +11,14 @@ async function bootstrap() {
 
   app.setGlobalPrefix('api/v1');
 
+  app.enableCors({
+    origin: [
+      'http://localhost:3000',
+      'http://localhost:3001',
+    ],
+    credentials: true,
+  });
+
   app.useGlobalPipes(
     new ValidationPipe({
       whitelist: true,
@@ -23,10 +31,8 @@ async function bootstrap() {
   app.useGlobalGuards(new JwtAuthGuard(reflector), new RolesGuard(reflector));
   app.useGlobalInterceptors(new TransformInterceptor());
   app.useGlobalFilters(new AllExceptionsFilter());
-  app.enableCors({ origin: process.env.FRONTEND_URL || '*' });
 
   await app.listen(process.env.PORT || 3000);
-  console.log(`App running on port ${process.env.PORT || 3000}`);
 }
 
 bootstrap();
